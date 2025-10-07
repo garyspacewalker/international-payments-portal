@@ -1,0 +1,4 @@
+[allowlist]
+regexes = [
+"JWT_SECRET=replace_with_very_long_random_string"
+]

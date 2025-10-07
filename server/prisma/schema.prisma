@@ -1,0 +1,56 @@
+generator client {
+provider = "prisma-client-js"
+}
+
+
+datasource db {
+provider = "postgresql"
+url = env("DATABASE_URL")
+}
+
+
+enum Role {
+CUSTOMER
+STAFF
+}
+
+
+enum PaymentStatus {
+PENDING
+VERIFIED
+SUBMITTED
+}
+
+
+enum Currency {
+ZAR
+USD
+EUR
+GBP
+}
+
+
+model User {
+id String @id @default(cuid())
+fullName String
+idNumber String @unique
+accountNumber String
+passwordHash String
+role Role @default(CUSTOMER)
+createdAt DateTime @default(now())
+payments Payment[]
+}
+
+
+model Payment {
+id String @id @default(cuid())
+customer User @relation(fields: [customerId], references: [id])
+customerId String
+amount Decimal @db.Decimal(18, 2)
+currency Currency
+provider String
+payeeAccountNumber String
+swiftCode String
+status PaymentStatus @default(PENDING)
+createdAt DateTime @default(now())
+}
